@@ -1,0 +1,1110 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://example.org/smartenergy#"
+     xml:base="http://example.org/smartenergy"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:smartenergy="http://example.org/smartenergy#">
+    <owl:Ontology rdf:about="http://example.org/smartenergy"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#duration -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#duration"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/smartenergy#dependsOn -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/smartenergy#dependsOn">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#SoftwareServices"/>
+        <rdfs:range>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/smartenergy#DataInfrastructure"/>
+                    <rdf:Description rdf:about="http://example.org/smartenergy#NetworkInfrastructure"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:range>
+        <rdfs:comment xml:lang="uk">Вказує, від яких компонентів (мережевих чи дата-інфраструктури) залежить програмний сервіс.</rdfs:comment>
+        <rdfs:label xml:lang="uk">залежить від</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/smartenergy#evaluates -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/smartenergy#evaluates">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#MetricsAndIndicators"/>
+        <rdfs:range rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+        <rdfs:comment xml:lang="uk">Пов’язує метрики та індикатори з підсистемою кібербезпеки, яку вони характеризують.</rdfs:comment>
+        <rdfs:label xml:lang="uk">оцінює</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/smartenergy#generates -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/smartenergy#generates">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#MonitoringDetection"/>
+        <rdfs:range rdf:resource="http://example.org/smartenergy#SecurityEvent"/>
+        <rdfs:comment xml:lang="uk">Вказує, які події безпеки породжує підсистема моніторингу та виявлення.</rdfs:comment>
+        <rdfs:label xml:lang="uk">генерує</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/smartenergy#hasComponent -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/smartenergy#hasComponent">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#SmartEnergySystem"/>
+        <rdfs:comment xml:lang="uk">Зв’язок композиції між SmartEnergy-системою та її окремими активами або підсистемами.</rdfs:comment>
+        <rdfs:label xml:lang="uk">має компонент</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/smartenergy#includes -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/smartenergy#includes">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#SmartEnergySystem"/>
+        <rdfs:range rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+        <rdfs:comment xml:lang="uk">Показує, які підсистеми кібербезпеки входять до складу SmartEnergy-системи.</rdfs:comment>
+        <rdfs:label xml:lang="uk">включає</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/smartenergy#mitigates -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/smartenergy#mitigates">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#ResilienceMechanisms"/>
+        <rdfs:range rdf:resource="http://example.org/smartenergy#ThreatModel"/>
+        <rdfs:comment xml:lang="uk">Зв’язує механізми резилієнтності з тими загрозами, які вони покликані пом’якшити.</rdfs:comment>
+        <rdfs:label xml:lang="uk">мінімізує загрозу</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/smartenergy#protects -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/smartenergy#protects">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+        <rdfs:range rdf:resource="http://example.org/smartenergy#SystemAsset"/>
+        <rdfs:comment xml:lang="uk">Вказує, які активи захищає конкретна підсистема кібербезпеки.</rdfs:comment>
+        <rdfs:label xml:lang="uk">захищає</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/smartenergy#targets -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/smartenergy#targets">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#ThreatModel"/>
+        <rdfs:range rdf:resource="http://example.org/smartenergy#SystemAsset"/>
+        <rdfs:comment xml:lang="uk">Показує, на які активи спрямована конкретна загроза або сценарій атаки.</rdfs:comment>
+        <rdfs:label xml:lang="uk">націлена на</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/smartenergy#triggers -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/smartenergy#triggers">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#SecurityEvent"/>
+        <rdfs:range rdf:resource="http://example.org/smartenergy#IncidentResponseRecovery"/>
+        <rdfs:comment xml:lang="uk">Визначає, які процедури реагування запускаються у відповідь на подію безпеки.</rdfs:comment>
+        <rdfs:label xml:lang="uk">тригерить</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/smartenergy#hasAvailabilityReq -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/smartenergy#hasAvailabilityReq">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#SystemAsset"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment xml:lang="uk">Необхідний рівень доступності активу (наприклад, 0.999).</rdfs:comment>
+        <rdfs:label>hasAvailabilityReq</rdfs:label>
+        <rdfs:label xml:lang="uk">вимога до доступності</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/smartenergy#hasCriticality -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/smartenergy#hasCriticality">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#SystemAsset"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="uk">Рівень важливості активу для безперервної роботи системи (High/Medium/Low).</rdfs:comment>
+        <rdfs:label>hasCriticality</rdfs:label>
+        <rdfs:label xml:lang="uk">має критичність</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/smartenergy#hasMTTR -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/smartenergy#hasMTTR">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#BusinessContinuityPlan"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#duration"/>
+        <rdfs:comment xml:lang="uk">Очікуваний середній час відновлення після інциденту (Mean Time To Recovery).</rdfs:comment>
+        <rdfs:label>hasMTTR</rdfs:label>
+        <rdfs:label xml:lang="uk">має MTTR</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/smartenergy#hasRPO -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/smartenergy#hasRPO">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#SystemAsset"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#duration"/>
+        <rdfs:comment xml:lang="uk">Допустима максимальна втрата даних у разі інциденту (Recovery Point Objective).</rdfs:comment>
+        <rdfs:label>hasRPO</rdfs:label>
+        <rdfs:label xml:lang="uk">має RPO</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/smartenergy#hasRTO -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/smartenergy#hasRTO">
+        <rdfs:domain rdf:resource="http://example.org/smartenergy#SystemAsset"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#duration"/>
+        <rdfs:comment xml:lang="uk">Допустимий час простою до відновлення сервісу (Recovery Time Objective).</rdfs:comment>
+        <rdfs:label>hasRTO</rdfs:label>
+        <rdfs:label xml:lang="uk">має RTO</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/smartenergy#AccessThreats -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#AccessThreats">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#ThreatModel"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Actuators -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Actuators">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#FieldDevices"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#AnomalyDetection -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#AnomalyDetection">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#MonitoringDetection"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#AssetInventory -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#AssetInventory">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#VulnerabilityManagement"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Authentication -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Authentication">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#IdentityAndAccessManagement"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Authorization -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Authorization">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#IdentityAndAccessManagement"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Availability -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Availability">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#MetricsAndIndicators"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#BackupRepository -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#BackupRepository">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#DataInfrastructure"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#BusinessContinuityPlan -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#BusinessContinuityPlan">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#ResilienceMechanisms"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/smartenergy#hasMTTR"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#duration"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#ComplianceControl -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#ComplianceControl">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#GovernanceAndPolicy"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#ComputeNodes -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#ComputeNodes">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#HardwareInfrastructure"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Confidentiality -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Confidentiality">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#MetricsAndIndicators"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#ConfigurationService -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#ConfigurationService">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SoftwareServices"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Containment -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Containment">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#IncidentResponseRecovery"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#CredentialTheft -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#CredentialTheft">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#AccessThreats"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#CyberSecuritySubsystem -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#CyberSecuritySubsystem">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SmartEnergySystem"/>
+        <rdfs:comment xml:lang="uk">Сукупність засобів, процесів та політик, що забезпечують захист активів SmartEnergy-системи.</rdfs:comment>
+        <rdfs:label xml:lang="uk">Підсистема кібербезпеки</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#DataInfrastructure -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#DataInfrastructure">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SystemAsset"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#DataIngestionService -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#DataIngestionService">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SoftwareServices"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#DataLossPrevention -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#DataLossPrevention">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#DataProtection"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#DataProtection -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#DataProtection">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/smartenergy#protects"/>
+                <owl:someValuesFrom rdf:resource="http://example.org/smartenergy#DataInfrastructure"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="uk">Механізми забезпечення конфіденційності та цілісності даних у стані спокою та під час передавання.</rdfs:comment>
+        <rdfs:label xml:lang="uk">Захист даних</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#DataThreats -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#DataThreats">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#ThreatModel"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#DataWarehouse -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#DataWarehouse">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#DataInfrastructure"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#DoS -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#DoS">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#NetworkThreats"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#EdgeControllers -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#EdgeControllers">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#HardwareInfrastructure"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#EncryptionAtRest -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#EncryptionAtRest">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#DataProtection"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#EncryptionInTransit -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#EncryptionInTransit">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#DataProtection"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Eradication -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Eradication">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#IncidentResponseRecovery"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#EventLogger -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#EventLogger">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#MonitoringDetection"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Exfiltration -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Exfiltration">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#DataThreats"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#ExternalSystem -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#ExternalSystem">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#UserEnvironment"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Failover -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Failover">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#ResilienceMechanisms"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#FieldBus -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#FieldBus">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#NetworkInfrastructure"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#FieldDevices -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#FieldDevices">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#HardwareInfrastructure"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Firewall -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Firewall">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#NetworkSecurity"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#GovernanceAndPolicy -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#GovernanceAndPolicy">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#HardwareInfrastructure -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#HardwareInfrastructure">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SystemAsset"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#IDS -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#IDS">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#NetworkSecurity"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#IPNetwork -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#IPNetwork">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#NetworkInfrastructure"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#IPS -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#IPS">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#NetworkSecurity"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#IdentityAndAccessManagement -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#IdentityAndAccessManagement">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/smartenergy#protects"/>
+                <owl:someValuesFrom rdf:resource="http://example.org/smartenergy#UserEnvironment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="uk">Компоненти, що відповідають за автентифікацію, авторизацію та контроль привілейованого доступу.</rdfs:comment>
+        <rdfs:label xml:lang="uk">Управління ідентичністю та доступом</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#IncidentResponseRecovery -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#IncidentResponseRecovery">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+        <rdfs:comment xml:lang="uk">Набір процедур для локалізації інциденту, усунення наслідків та повернення до штатного стану.</rdfs:comment>
+        <rdfs:label xml:lang="uk">Реагування та відновлення</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Injection -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Injection">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#DataThreats"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#InsiderThreat -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#InsiderThreat">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SystemThreats"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Integrity -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Integrity">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#MetricsAndIndicators"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#KeyManagement -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#KeyManagement">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#DataProtection"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#MTTD -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#MTTD">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#MetricsAndIndicators"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#MTTR -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#MTTR">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#MetricsAndIndicators"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#ManInTheMiddle -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#ManInTheMiddle">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#NetworkThreats"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#MessageBroker -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#MessageBroker">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#DataInfrastructure"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#MetricsAndIndicators -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#MetricsAndIndicators">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+        <rdfs:comment xml:lang="uk">Показники, що характеризують рівень безпеки та стійкості (availability, MTTD, MTTR тощо).</rdfs:comment>
+        <rdfs:label xml:lang="uk">Метрики та індикатори</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Misconfiguration -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Misconfiguration">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SystemThreats"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#MonitoringDetection -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#MonitoringDetection">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/smartenergy#generates"/>
+                <owl:someValuesFrom rdf:resource="http://example.org/smartenergy#SecurityEvent"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="uk">Підсистема збору телеметрії, кореляції подій та виявлення інцидентів безпеки.</rdfs:comment>
+        <rdfs:label xml:lang="uk">Моніторинг та виявлення</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#NetworkInfrastructure -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#NetworkInfrastructure">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SystemAsset"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#NetworkSecurity -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#NetworkSecurity">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/smartenergy#protects"/>
+                <owl:someValuesFrom rdf:resource="http://example.org/smartenergy#NetworkInfrastructure"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="uk">Засоби захисту мережевої інфраструктури (firewall, IDS, IPS тощо).</rdfs:comment>
+        <rdfs:label xml:lang="uk">Мережева безпека</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#NetworkThreats -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#NetworkThreats">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#ThreatModel"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Operator -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Operator">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#UserEnvironment"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#OrchestrationService -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#OrchestrationService">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SoftwareServices"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#PatchManagement -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#PatchManagement">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#VulnerabilityManagement"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Playbooks -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Playbooks">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#IncidentResponseRecovery"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#PostIncidentReview -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#PostIncidentReview">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#IncidentResponseRecovery"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#PrivilegeEscalation -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#PrivilegeEscalation">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#AccessThreats"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#PrivilegedAccessManagement -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#PrivilegedAccessManagement">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#IdentityAndAccessManagement"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#ProcessingAnalyticsService -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#ProcessingAnalyticsService">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SoftwareServices"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Recovery -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Recovery">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#IncidentResponseRecovery"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#RecoveryLevel -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#RecoveryLevel">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#MetricsAndIndicators"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Redundancy -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Redundancy">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#ResilienceMechanisms"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#ResilienceMechanisms -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#ResilienceMechanisms">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+        <rdfs:comment xml:lang="uk">Технічні та організаційні заходи, що забезпечують стійкість системи до інцидентів.</rdfs:comment>
+        <rdfs:label xml:lang="uk">Механізми резилієнтності</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#RiskAssessment -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#RiskAssessment">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#GovernanceAndPolicy"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#SIEM -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#SIEM">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#MonitoringDetection"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#SecureGateway -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#SecureGateway">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#NetworkInfrastructure"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#SecurityAdministrator -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#SecurityAdministrator">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#UserEnvironment"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#SecurityEvent -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#SecurityEvent">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/smartenergy#triggers"/>
+                <owl:someValuesFrom rdf:resource="http://example.org/smartenergy#IncidentResponseRecovery"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="uk">Зафіксований факт, пов’язаний зі станом безпеки системи, який може свідчити про інцидент.</rdfs:comment>
+        <rdfs:label xml:lang="uk">Подія безпеки</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#SecurityPolicy -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#SecurityPolicy">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#GovernanceAndPolicy"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#SelfHealing -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#SelfHealing">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#ResilienceMechanisms"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Sensors -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Sensors">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#FieldDevices"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#SmartEnergySystem -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#SmartEnergySystem">
+        <rdfs:comment xml:lang="uk">Інтелектуальна енергетична система, що поєднує обладнання, мережі, сервіси та підсистему кібербезпеки.</rdfs:comment>
+        <rdfs:label xml:lang="uk">SmartEnergy-система</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#SoftwareBug -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#SoftwareBug">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SystemThreats"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#SoftwareServices -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#SoftwareServices">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SystemAsset"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Spoofing -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Spoofing">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#NetworkThreats"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#SystemAsset -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#SystemAsset">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SmartEnergySystem"/>
+        <rdfs:comment xml:lang="uk">Будь-який важливий компонент SmartEnergy-системи: обладнання, мережі, дані, сервіси або користувачі.</rdfs:comment>
+        <rdfs:label xml:lang="uk">Актив системи</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#SystemThreats -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#SystemThreats">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#ThreatModel"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#Tampering -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#Tampering">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#DataThreats"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#TelemetryCollector -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#TelemetryCollector">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#MonitoringDetection"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#ThreatModel -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#ThreatModel">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+        <rdfs:comment xml:lang="uk">Структурований опис можливих загроз для активів SmartEnergy-системи.</rdfs:comment>
+        <rdfs:label xml:lang="uk">Модель загроз</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#TimeSeriesStorage -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#TimeSeriesStorage">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#DataInfrastructure"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#UserEnvironment -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#UserEnvironment">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SystemAsset"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#VisualizationDashboard -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#VisualizationDashboard">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#SoftwareServices"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#VulnerabilityManagement -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#VulnerabilityManagement">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#CyberSecuritySubsystem"/>
+        <rdfs:comment xml:lang="uk">Процеси інвентаризації активів, сканування та усунення вразливостей.</rdfs:comment>
+        <rdfs:label xml:lang="uk">Управління вразливостями</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/smartenergy#VulnerabilityScanner -->
+
+    <owl:Class rdf:about="http://example.org/smartenergy#VulnerabilityScanner">
+        <rdfs:subClassOf rdf:resource="http://example.org/smartenergy#VulnerabilityManagement"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/smartenergy#BCP_Power -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/smartenergy#BCP_Power">
+        <rdf:type rdf:resource="http://example.org/smartenergy#BusinessContinuityPlan"/>
+        <mitigates rdf:resource="http://example.org/smartenergy#Gateway_DoS_Threat"/>
+        <hasMTTR rdf:datatype="http://www.w3.org/2001/XMLSchema#duration">PT2H</hasMTTR>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/smartenergy#ContainmentProc1 -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/smartenergy#ContainmentProc1">
+        <rdf:type rdf:resource="http://example.org/smartenergy#Containment"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/smartenergy#ContainmentProc2 -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/smartenergy#ContainmentProc2">
+        <rdf:type rdf:resource="http://example.org/smartenergy#Containment"/>
+        <rdfs:label xml:lang="uk">Процедура локалізації DoS-атаки</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/smartenergy#Gateway_DoS_Event -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/smartenergy#Gateway_DoS_Event">
+        <rdf:type rdf:resource="http://example.org/smartenergy#SecurityEvent"/>
+        <triggers rdf:resource="http://example.org/smartenergy#ContainmentProc2"/>
+        <rdfs:label xml:lang="uk">Інцидент: DoS-атака на мережевий шлюз</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/smartenergy#Gateway_DoS_Threat -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/smartenergy#Gateway_DoS_Threat">
+        <rdf:type rdf:resource="http://example.org/smartenergy#DoS"/>
+        <targets rdf:resource="http://example.org/smartenergy#NorthGateway"/>
+        <rdfs:label xml:lang="uk">Загроза: DoS-атака на шлюз</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/smartenergy#NightExfilEvent -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/smartenergy#NightExfilEvent">
+        <rdf:type rdf:resource="http://example.org/smartenergy#SecurityEvent"/>
+        <triggers rdf:resource="http://example.org/smartenergy#ContainmentProc1"/>
+        <rdfs:comment xml:lang="uk">Аномальна ексфільтрація з TSDB</rdfs:comment>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/smartenergy#NorthGateway -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/smartenergy#NorthGateway">
+        <rdf:type rdf:resource="http://example.org/smartenergy#SecureGateway"/>
+        <hasCriticality>High</hasCriticality>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/smartenergy#Plant_IDS -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/smartenergy#Plant_IDS">
+        <rdf:type rdf:resource="http://example.org/smartenergy#IDS"/>
+        <generates rdf:resource="http://example.org/smartenergy#Gateway_DoS_Event"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/smartenergy#Plant_SIEM -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/smartenergy#Plant_SIEM">
+        <rdf:type rdf:resource="http://example.org/smartenergy#SIEM"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://example.org/smartenergy#Substation_TSDB -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/smartenergy#Substation_TSDB">
+        <rdf:type rdf:resource="http://example.org/smartenergy#TimeSeriesStorage"/>
+        <hasAvailabilityReq rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.999</hasAvailabilityReq>
+        <hasCriticality>High</hasCriticality>
+        <hasRPO rdf:datatype="http://www.w3.org/2001/XMLSchema#duration">PT5M</hasRPO>
+        <hasRTO rdf:datatype="http://www.w3.org/2001/XMLSchema#duration">PT15M</hasRTO>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.13) https://github.com/owlcs/owlapi -->
+
